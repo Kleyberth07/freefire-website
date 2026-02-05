@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Recupera tu cuenta de Free Fire solo con ID. Obtén códigos de canje, guías y recompensas diarias.">
+    <meta name="keywords" content="Free Fire, recuperar cuenta, códigos de canje, diamantes gratis, guías Free Fire, eventos FF">
+    <title>Free Fire - Recuperar Cuenta y Códigos 2026 | Recompensas Diarias</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Configuración personalizada de Tailwind */
+        @layer base {
+            body {
+                font-family: 'Rajdhani', sans-serif;
+            }
+            h1, h2, h3 {
+                font-family: 'Orbitron', sans-serif;
+            }
+        }
+        
+        /* Animaciones personalizadas */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px #FF4500, 0 0 40px #FF4500; }
+            50% { box-shadow: 0 0 40px #FF4500, 0 0 80px #FF4500; }
+        }
+        
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        /* NUEVA ANIMACIÓN: Swing Suave */
+        @keyframes suaveSwing {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            25% { transform: translateX(-8px) rotate(-1deg); }
+            75% { transform: translateX(8px) rotate(1deg); }
+        }
+        
+        /* NUEVA ANIMACIÓN: Vibración del botón */
+        @keyframes vibrate {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-2px); }
+            20%, 40%, 60%, 80% { transform: translateX(2px); }
+        }
+        
+        .animate-swing {
+            animation: suaveSwing 3s ease-in-out infinite;
+        }
+        
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .animate-glow {
+            animation: glow 2s ease-in-out infinite;
+        }
+        
+        .animate-slide-left {
+            animation: slideInLeft 0.8s ease-out forwards;
+        }
+        
+        .animate-slide-right {
+            animation: slideInRight 0.8s ease-out forwards;
+        }
+        
+        .animate-fade-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+        
+        /* Gradientes personalizados */
+        .gradient-fire {
+            background: linear-gradient(135deg, #FF4500 0%, #FF6B35 50%, #FF8C00 100%);
+        }
+        
+        .gradient-dark {
+            background: linear-gradient(135deg, #1A1A1A 0%, #2D2D2D 100%);
+        }
+        
+        /* Efectos hover para botones */
+        .btn-fire {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-fire::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .btn-fire:hover::before {
+            left: 100%;
+        }
+        
+        .btn-fire:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 69, 0, 0.5);
+        }
+        
+        /* NUEVO: Botón con vibración */
+        .btn-vibrate:hover {
+            animation: vibrate 0.3s ease-in-out;
+        }
+        
+        /* Tarjetas con efecto 3D */
+        .card-3d {
+            transition: all 0.4s ease;
+            transform-style: preserve-3d;
+        }
+        
+        .card-3d:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+        
+        /* Tabla de códigos estilizada */
+        .code-table {
+            backdrop-filter: blur(10px);
+            background: rgba(26, 26, 26, 0.8);
+            border: 2px solid #FF4500;
+        }
+        
+        /* Partículas de fondo */
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+        
+        .particle {
+            position: absolute;
+            background: #FF4500;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float-particle 10s infinite ease-in-out;
+        }
+        
+        @keyframes float-particle {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(100px, -100px); }
+            50% { transform: translate(200px, 50px); }
+            75% { transform: translate(-50px, 100px); }
+        }
+        
+        /* Barra de navegación pegajosa */
+        .sticky-nav {
+            backdrop-filter: blur(20px);
+            background: rgba(26, 26, 26, 0.95);
+            transition: all 0.3s ease;
+        }
+        
+        /* Espacios publicitarios destacados */
+        .ad-space {
+            border: 3px dashed #FF4500;
+            background: rgba(255, 69, 0, 0.05);
+            min-height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .ad-space:hover {
+            background: rgba(255, 69, 0, 0.1);
+            border-style: solid;
+        }
+        
+        /* NUEVO: Tarjeta de Recuperar Cuenta */
+        .recovery-card {
+            background: linear-gradient(135deg, #1A1A1A 0%, #2D2D2D 100%);
+            border: 3px solid #FF0000;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.5), 0 0 60px rgba(255, 0, 0, 0.3);
+            animation: glow-red 2s ease-in-out infinite;
+        }
+        
+        @keyframes glow-red {
+            0%, 100% { box-shadow: 0 0 30px rgba(255, 0, 0, 0.5), 0 0 60px rgba(255, 0, 0, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(255, 0, 0, 0.7), 0 0 80px rgba(255, 0, 0, 0.5); }
+        }
+        
+        /* Input estilizado */
+        .input-fire {
+            background: rgba(255, 69, 0, 0.1);
+            border: 2px solid #FF4500;
+            transition: all 0.3s ease;
+        }
+        
+        .input-fire:focus {
+            outline: none;
+            border-color: #FF0000;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+            background: rgba(255, 0, 0, 0.05);
+        }
+        
+        /* Filtro para imagen de sensibilidad */
+        .sensitivity-image {
+            mix-blend-mode: multiply;
+            filter: contrast(110%) brightness(100%) saturate(80%);
+        }
+        
+        /* Responsive utilities */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            .card-3d:hover {
+                transform: translateY(-5px);
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#1A1A1A] text-white">
+    
+    <!-- Navegación Sticky -->
+    <nav class="sticky-nav fixed w-full top-0 z-50 shadow-2xl">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-fire text-[#FF4500] text-3xl animate-pulse"></i>
+                    <h1 class="text-2xl font-bold text-white">Free Fire <span class="text-[#FF4500]">Pro</span></h1>
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="#recuperar" class="hover:text-[#FF4500] transition-colors">Recuperar Cuenta</a>
+                    <a href="#codigos" class="hover:text-[#FF4500] transition-colors">Códigos</a>
+                    <a href="#guias" class="hover:text-[#FF4500] transition-colors">Guías</a>
+                    <a href="#eventos" class="hover:text-[#FF4500] transition-colors">Eventos</a>
+                    <a href="#contacto" class="hover:text-[#FF4500] transition-colors">Contacto</a>
+                </div>
+                <button class="md:hidden text-[#FF4500]">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========================================== -->
+    <!-- NUEVA SECCIÓN 1: RECUPERAR CUENTA (PRINCIPAL) -->
+    <!-- ========================================== -->
+    <section id="recuperar" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 pb-12 bg-gradient-to-b from-black via-[#1A1A1A] to-black">
+        <!-- Partículas de fondo -->
+        <div class="particles">
+            <div class="particle" style="width: 5px; height: 5px; left: 15%; top: 25%; animation-delay: 0s; background: #FF0000;"></div>
+            <div class="particle" style="width: 7px; height: 7px; left: 75%; top: 35%; animation-delay: 1.5s; background: #FF0000;"></div>
+            <div class="particle" style="width: 4px; height: 4px; left: 45%; top: 65%; animation-delay: 3s; background: #FF0000;"></div>
+            <div class="particle" style="width: 6px; height: 6px; left: 25%; top: 75%; animation-delay: 0.5s; background: #FF0000;"></div>
+            <div class="particle" style="width: 5px; height: 5px; left: 85%; top: 60%; animation-delay: 2.5s; background: #FF0000;"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 z-10 relative">
+            <div class="max-w-2xl mx-auto">
+                <!-- Tarjeta de Recuperación -->
+                <div class="recovery-card rounded-3xl p-8 md:p-12 backdrop-blur-lg animate-fade-up">
+                    <!-- Título con animación swing -->
+                    <h2 class="text-4xl md:text-6xl font-black text-center mb-3 text-red-600 animate-swing uppercase tracking-wider">
+                        ¡¡RECUPERAR CUENTA<br>SOLO CON ID!!
+                    </h2>
+                    
+                    <!-- Subtítulo -->
+                    <p class="text-center text-gray-300 mb-8 text-lg md:text-xl">
+                        <i class="fas fa-shield-alt text-red-500 mr-2"></i>
+                        Recupera tu cuenta de Free Fire de forma rápida y segura
+                    </p>
+                    
+                    <!-- Formulario -->
+                    <div class="space-y-6">
+                        <!-- Input para ID -->
+                        <div>
+                            <label class="block text-white font-bold mb-3 text-lg flex items-center gap-2">
+                                <i class="fas fa-id-card text-[#FF4500]"></i>
+                                Ingresa tu ID de Free Fire:
+                            </label>
+                            <input 
+                                type="text" 
+                                id="userId" 
+                                placeholder="Pegar ID aquí..." 
+                                class="input-fire w-full px-6 py-4 rounded-xl text-white text-lg font-mono font-bold tracking-wider"
+                                maxlength="12"
+                            >
+                            <p class="text-gray-400 text-sm mt-2 ml-1">
+                                <i class="fas fa-info-circle text-blue-400"></i>
+                                El ID se encuentra en tu perfil de Free Fire (10-12 dígitos)
+                            </p>
+                        </div>
+                        
+                        <!-- Botón INICIAR con vibración -->
+                        <a 
+                            href="https://progenybanquet.com/qdrpz98z?key=08bfb42329cbac3279431bb1141d7905" 
+                            target="_blank"
+                            class="btn-fire btn-vibrate block w-full bg-gradient-to-r from-red-600 via-red-500 to-orange-500 py-5 rounded-xl font-black text-2xl text-white text-center shadow-2xl uppercase tracking-wider hover:from-red-700 hover:via-red-600 hover:to-orange-600 transform transition-all"
+                        >
+                            <i class="fas fa-rocket mr-2"></i>
+                            INICIAR RECUPERACIÓN
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                        
+                        <!-- Beneficios visuales -->
+                        <div class="grid grid-cols-3 gap-3 mt-6">
+                            <div class="bg-gray-800 bg-opacity-50 rounded-lg p-3 text-center backdrop-blur">
+                                <i class="fas fa-clock text-green-400 text-2xl mb-1"></i>
+                                <p class="text-xs text-gray-300 font-semibold">Proceso<br>Rápido</p>
+                            </div>
+                            <div class="bg-gray-800 bg-opacity-50 rounded-lg p-3 text-center backdrop-blur">
+                                <i class="fas fa-lock text-yellow-400 text-2xl mb-1"></i>
+                                <p class="text-xs text-gray-300 font-semibold">100%<br>Seguro</p>
+                            </div>
+                            <div class="bg-gray-800 bg-opacity-50 rounded-lg p-3 text-center backdrop-blur">
+                                <i class="fas fa-check-circle text-blue-400 text-2xl mb-1"></i>
+                                <p class="text-xs text-gray-300 font-semibold">Soporte<br>24/7</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Nota importante -->
+                    <div class="mt-6 bg-yellow-900 bg-opacity-30 border-2 border-yellow-500 rounded-lg p-4">
+                        <p class="text-yellow-200 text-sm flex items-start gap-2">
+                            <i class="fas fa-exclamation-triangle text-yellow-400 mt-1 flex-shrink-0"></i>
+                            <span><strong>Importante:</strong> Asegúrate de tener acceso al correo electrónico vinculado a tu cuenta para completar la verificación.</span>
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Testimonios rápidos -->
+                <div class="mt-8 grid md:grid-cols-3 gap-4 animate-fade-up" style="animation-delay: 0.3s; opacity: 0;">
+                    <div class="bg-gray-800 bg-opacity-60 rounded-lg p-4 backdrop-blur">
+                        <div class="flex items-center gap-2 mb-2">
+                            <i class="fas fa-user-circle text-[#FF4500] text-xl"></i>
+                            <strong class="text-white">Carlos M.</strong>
+                        </div>
+                        <p class="text-gray-400 text-sm">"¡Recuperé mi cuenta en 10 minutos! Excelente servicio."</p>
+                        <div class="flex gap-1 mt-2">
+                            <i class="fas fa-star text-yellow-400 text-xs"></i>
+                            <i class="fas fa-star text-yellow-400 text-xs"></i>
+                            <i class="fas fa-star text-yellow-400 text-xs"></i>
+                            <i class="fas fa-star text-yellow-400 text-xs"></i>
+                            <i class="fas fa-star text-yellow-400 text-xs"></i>
+                        </div>
+                    </div>
+                    <div class="bg-gray-800 bg-opacity-60 rounded-lg p-4 backdrop-blur">
+                        <div class="flex items-center gap-2 mb-2">
+                            <i class="fas fa-user-circle text-[#FF4500] text-xl"></i>
+                            <strong class="text-white">Ana G.</strong>
+                        </div>
+                        <p class="text-gray-400 text-sm">"Proceso super rápido y seguro. 100% recomendado."</p>
+                        <div class="flex gap-1 mt-2">
+                            <i class="fas fa-star text-yellow-400 text-xs"></i>
+                            <i class="fas fa-star text-yellow-400 text-xs"></i>
+                            <i class="fas fa-star text-yellow-400 text-xs"></i>
+                            <i class="fas fa-star text-yellow-400 text-xs"></i>
+                            <i class="fas fa-star text-yellow-400 text-xs"></i>
+                        </div>
+                    </div>
+                    <div class="bg-gray-800 bg-opacity-60 rounded-lg p-4 backdrop-blur">
+                        <div class="flex items-center gap-2 mb-2">
+                            <i class="fas fa-user-circle text-[#FF4500] text-xl"></i>
+                            <strong class="text-white">Miguel R.</strong>
+                        </div>
+                        <p class="text-gray-400 text-sm">"Pensé que había perdido todo. ¡Gracias por ayudarme!"</p>
+                        <div class="flex gap-1 mt-2">
+                            <i class="fas fa-star text-yellow-400 text-xs"></i>
+                            <i class="fas fa-star text-yellow-400 text-xs"></i>
+                            <i class="fas fa-star text-yellow-400 text-xs"></i>
+                            <i class="fas fa-star text-yellow-400 text-xs"></i>
+                            <i class="fas fa-star text-yellow-400 text-xs"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Decoración inferior -->
+        <div class="absolute bottom-0 left-0 right-0">
+            <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z" fill="#FF0000" fill-opacity="0.1"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECCIÓN 2: Hero Section (ORIGINAL) -->
+    <!-- ========================================== -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden py-20 bg-gradient-to-b from-black via-gray-900 to-[#1A1A1A]">
+        <!-- Partículas de fondo -->
+        <div class="particles">
+            <div class="particle" style="width: 4px; height: 4px; left: 10%; top: 20%; animation-delay: 0s;"></div>
+            <div class="particle" style="width: 6px; height: 6px; left: 80%; top: 30%; animation-delay: 2s;"></div>
+            <div class="particle" style="width: 3px; height: 3px; left: 50%; top: 60%; animation-delay: 4s;"></div>
+            <div class="particle" style="width: 5px; height: 5px; left: 20%; top: 80%; animation-delay: 1s;"></div>
+            <div class="particle" style="width: 4px; height: 4px; left: 70%; top: 70%; animation-delay: 3s;"></div>
+        </div>
+        
+        <!-- Fondo gradiente -->
+        <div class="absolute inset-0 gradient-dark opacity-90"></div>
+        
+        <div class="container mx-auto px-4 z-10 relative">
+            <div class="text-center max-w-4xl mx-auto">
+                <div class="animate-fade-up" style="animation-delay: 0.2s; opacity: 0;">
+                    <h1 class="hero-title text-5xl md:text-7xl font-black mb-6 text-white leading-tight">
+                        Consigue <span class="text-[#FF4500] animate-pulse">Recompensas</span><br>
+                        y Guías de <span class="gradient-fire bg-clip-text text-transparent">Free Fire</span>
+                    </h1>
+                </div>
+                
+                <div class="animate-fade-up" style="animation-delay: 0.4s; opacity: 0;">
+                    <p class="text-xl md:text-2xl mb-8 text-gray-300 font-medium">
+                        🎮 Códigos exclusivos actualizados diariamente | 💎 Diamantes gratis<br>
+                        📱 Guías profesionales para llegar a Heroico
+                    </p>
+                </div>
+                
+                <div class="animate-fade-up flex flex-col sm:flex-row gap-4 justify-center items-center" style="animation-delay: 0.6s; opacity: 0;">
+                    <a href="#codigos" class="btn-fire gradient-fire px-8 py-4 rounded-lg text-white font-bold text-lg shadow-2xl inline-flex items-center space-x-2">
+                        <i class="fas fa-gift"></i>
+                        <span>Ver Códigos del Día</span>
+                    </a>
+                    <a href="#guias" class="btn-fire bg-gray-800 hover:bg-gray-700 px-8 py-4 rounded-lg text-white font-bold text-lg shadow-2xl inline-flex items-center space-x-2 border-2 border-[#FF4500]">
+                        <i class="fas fa-book"></i>
+                        <span>Explorar Guías</span>
+                    </a>
+                </div>
+                
+                <!-- Estadísticas -->
+                <div class="animate-fade-up grid grid-cols-3 gap-4 mt-12 max-w-2xl mx-auto" style="animation-delay: 0.8s; opacity: 0;">
+                    <div class="bg-gray-800 bg-opacity-50 rounded-lg p-4 backdrop-blur">
+                        <h3 class="text-3xl font-bold text-[#FF4500]">500K+</h3>
+                        <p class="text-sm text-gray-400">Usuarios Activos</p>
+                    </div>
+                    <div class="bg-gray-800 bg-opacity-50 rounded-lg p-4 backdrop-blur">
+                        <h3 class="text-3xl font-bold text-[#FF4500]">50+</h3>
+                        <p class="text-sm text-gray-400">Códigos Mensuales</p>
+                    </div>
+                    <div class="bg-gray-800 bg-opacity-50 rounded-lg p-4 backdrop-blur">
+                        <h3 class="text-3xl font-bold text-[#FF4500]">100%</h3>
+                        <p class="text-sm text-gray-400">Gratis</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Decoración inferior -->
+        <div class="absolute bottom-0 left-0 right-0">
+            <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z" fill="#FF4500" fill-opacity="0.1"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ESPACIO PUBLICITARIO SUPERIOR -->
+    <section class="py-8 bg-gray-900">
+        <div class="container mx-auto px-4">
+            <!-- AD_SPACE_TOP: Coloca aquí tu código de AdSense o Adsterra (728x90 o responsive) -->
+            <div class="ad-space rounded-lg">
+                <div class="text-center">
+                    <i class="fas fa-ad text-[#FF4500] text-4xl mb-2"></i>
+                    <p class="text-gray-500 font-semibold">Espacio Publicitario Superior</p>
+                    <p class="text-gray-600 text-sm">728x90 o Responsive</p>
+                </div>
+            </div>
+            <!-- FIN AD_SPACE_TOP -->
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECCIÓN 3: Códigos del Día -->
+    <!-- ========================================== -->
+    <section id="codigos" class="py-20 bg-gradient-to-b from-gray-900 to-[#1A1A1A]">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 animate-fade-up">
+                <h2 class="text-4xl md:text-5xl font-black mb-4 flex items-center justify-center gap-3">
+                    <i class="fas fa-code text-[#FF4500]"></i>
+                    Códigos de Canje del Día
+                </h2>
+                <p class="text-gray-400 text-lg">Actualizado: <span class="text-[#FF4500] font-bold">Febrero 2026</span></p>
+            </div>
+
+            <div class="max-w-6xl mx-auto">
+                <!-- Tabla de códigos -->
+                <div class="code-table rounded-2xl overflow-hidden shadow-2xl animate-fade-up" style="animation-delay: 0.2s; opacity: 0;">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="gradient-fire">
+                                <tr>
+                                    <th class="px-6 py-4 text-left text-white font-bold">CÓDIGO</th>
+                                    <th class="px-6 py-4 text-left text-white font-bold">RECOMPENSA</th>
+                                    <th class="px-6 py-4 text-left text-white font-bold">ESTADO</th>
+                                    <th class="px-6 py-4 text-center text-white font-bold">ACCIÓN</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-700">
+                                <tr class="hover:bg-gray-800 transition-colors">
+                                    <td class="px-6 py-4">
+                                        <code class="bg-gray-700 px-3 py-1 rounded text-[#FF4500] font-mono font-bold">FF26FEB2026</code>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="flex items-center gap-2">
+                                            <i class="fas fa-gem text-blue-400"></i>
+                                            1000 Diamantes + Skin Gratis
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">✓ Activo</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-center">
+                                        <button class="btn-fire gradient-fire px-4 py-2 rounded text-sm font-bold">
+                                            Copiar
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-800 transition-colors">
+                                    <td class="px-6 py-4">
+                                        <code class="bg-gray-700 px-3 py-1 rounded text-[#FF4500] font-mono font-bold">FFDIAM500</code>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="flex items-center gap-2">
+                                            <i class="fas fa-gem text-blue-400"></i>
+                                            500 Diamantes
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">✓ Activo</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-center">
+                                        <button class="btn-fire gradient-fire px-4 py-2 rounded text-sm font-bold">
+                                            Copiar
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-800 transition-colors">
+                                    <td class="px-6 py-4">
+                                        <code class="bg-gray-700 px-3 py-1 rounded text-[#FF4500] font-mono font-bold">FFVIP2026</code>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="flex items-center gap-2">
+                                            <i class="fas fa-star text-yellow-400"></i>
+                                            Pase Elite + Bundle
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">✓ Activo</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-center">
+                                        <button class="btn-fire gradient-fire px-4 py-2 rounded text-sm font-bold">
+                                            Copiar
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-800 transition-colors">
+                                    <td class="px-6 py-4">
+                                        <code class="bg-gray-700 px-3 py-1 rounded text-[#FF4500] font-mono font-bold">FFGUN2026</code>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="flex items-center gap-2">
+                                            <i class="fas fa-crosshairs text-red-400"></i>
+                                            Skin de Arma Legendaria
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="bg-yellow-500 text-black px-3 py-1 rounded-full text-sm font-semibold">⏰ Por Vencer</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-center">
+                                        <button class="btn-fire gradient-fire px-4 py-2 rounded text-sm font-bold">
+                                            Copiar
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-800 transition-colors">
+                                    <td class="px-6 py-4">
+                                        <code class="bg-gray-700 px-3 py-1 rounded text-[#FF4500] font-mono font-bold">FFCOIN250</code>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="flex items-center gap-2">
+                                            <i class="fas fa-coins text-yellow-300"></i>
+                                            250 Monedas Gratis
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">✓ Activo</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-center">
+                                        <button class="btn-fire gradient-fire px-4 py-2 rounded text-sm font-bold">
+                                            Copiar
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Instrucciones de canje -->
+                <div class="mt-8 bg-gray-800 bg-opacity-50 rounded-xl p-6 backdrop-blur animate-fade-up" style="animation-delay: 0.4s; opacity: 0;">
+                    <h3 class="text-2xl font-bold mb-4 flex items-center gap-2">
+                        <i class="fas fa-info-circle text-[#FF4500]"></i>
+                        ¿Cómo Canjear los Códigos?
+                    </h3>
+                    <ol class="space-y-3 text-gray-300">
+                        <li class="flex items-start gap-3">
+                            <span class="bg-[#FF4500] rounded-full w-6 h-6 flex items-center justify-center flex-shrink-0 font-bold text-sm">1</span>
+                            <span>Visita la página oficial de canje: <a href="https://reward.ff.garena.com" class="text-[#FF4500] underline hover:text-orange-400" target="_blank">reward.ff.garena.com</a></span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="bg-[#FF4500] rounded-full w-6 h-6 flex items-center justify-center flex-shrink-0 font-bold text-sm">2</span>
+                            <span>Inicia sesión con tu cuenta de Free Fire</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="bg-[#FF4500] rounded-full w-6 h-6 flex items-center justify-center flex-shrink-0 font-bold text-sm">3</span>
+                            <span>Copia y pega el código en el campo correspondiente</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="bg-[#FF4500] rounded-full w-6 h-6 flex items-center justify-center flex-shrink-0 font-bold text-sm">4</span>
+                            <span>Haz clic en "Confirmar" y ¡recibe tus recompensas! 🎁</span>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ESPACIO PUBLICITARIO MEDIO -->
+    <section class="py-8 bg-[#1A1A1A]">
+        <div class="container mx-auto px-4">
+            <!-- AD_SPACE_MIDDLE: Coloca aquí tu código de AdSense o Adsterra (300x250 o responsive) -->
+            <div class="ad-space rounded-lg max-w-4xl mx-auto">
+                <div class="text-center">
+                    <i class="fas fa-ad text-[#FF4500] text-4xl mb-2"></i>
+                    <p class="text-gray-500 font-semibold">Espacio Publicitario Central</p>
+                    <p class="text-gray-600 text-sm">300x250 o Responsive</p>
+                </div>
+            </div>
+            <!-- FIN AD_SPACE_MIDDLE -->
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECCIÓN 4: Guías Profesionales -->
+    <!-- ========================================== -->
+    <section id="guias" class="py-20 bg-gradient-to-b from-[#1A1A1A] to-gray-900">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 animate-fade-up">
+                <h2 class="text-4xl md:text-5xl font-black mb-4 flex items-center justify-center gap-3">
+                    <i class="fas fa-graduation-cap text-[#FF4500]"></i>
+                    Guías Profesionales
+                </h2>
+                <p class="text-gray-400 text-lg">Mejora tu gameplay con estrategias comprobadas</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Guía 1: Heroico -->
+                <div class="card-3d bg-gray-800 rounded-2xl overflow-hidden shadow-2xl animate-fade-up" style="animation-delay: 0.2s; opacity: 0;">
+                    <div class="relative h-48 bg-gradient-to-br from-[#FF4500] to-orange-600 overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-trophy text-white text-6xl opacity-20"></i>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black to-transparent">
+                            <span class="bg-[#FF4500] text-white px-3 py-1 rounded-full text-xs font-bold">POPULAR</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-3">Cómo Subir a Heroico</h3>
+                        <p class="text-gray-400 mb-4">Estrategias paso a paso para alcanzar el rango Heroico en tiempo récord. Incluye consejos de posicionamiento y rotaciones.</p>
+                        <ul class="space-y-2 mb-6 text-sm text-gray-300">
+                            <li class="flex items-center gap-2">
+                                <i class="fas fa-check-circle text-green-400"></i>
+                                <span>Mejores lugares de aterrizaje</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fas fa-check-circle text-green-400"></i>
+                                <span>Rotaciones estratégicas</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fas fa-check-circle text-green-400"></i>
+                                <span>Gestión de puntos</span>
+                            </li>
+                        </ul>
+                        <button class="btn-fire w-full gradient-fire py-3 rounded-lg font-bold flex items-center justify-center gap-2">
+                            <i class="fas fa-book-open"></i>
+                            <span>Leer Guía</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Guía 2: Sensibilidad (ACTUALIZADA CON IMAGEN) -->
+                <div class="card-3d bg-gray-800 rounded-2xl overflow-hidden shadow-2xl animate-fade-up" style="animation-delay: 0.4s; opacity: 0;">
+                    <!-- Contenedor de imagen con fondo oscuro para efecto multiply -->
+                    <div class="relative h-48 bg-gray-900 overflow-hidden">
+                        <img 
+                            src="https://i.ibb.co/1G4P06M/L.png" 
+                            alt="Configuración de Sensibilidad Free Fire" 
+                            class="w-full h-48 object-cover sensitivity-image"
+                        >
+                        <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black to-transparent">
+                            <span class="bg-purple-600 text-white px-3 py-1 rounded-full text-xs font-bold">ESENCIAL</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-3">Mejor Configuración de Sensibilidad</h3>
+                        <p class="text-gray-400 mb-4">Ajustes perfectos para todos los dispositivos. Mejora tu puntería y control del retroceso al instante.</p>
+                        <ul class="space-y-2 mb-6 text-sm text-gray-300">
+                            <li class="flex items-center gap-2">
+                                <i class="fas fa-check-circle text-green-400"></i>
+                                <span>Configuración para cada arma</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fas fa-check-circle text-green-400"></i>
+                                <span>Ajustes según dispositivo</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fas fa-check-circle text-green-400"></i>
+                                <span>Consejos de pros</span>
+                            </li>
+                        </ul>
+                        <button class="btn-fire w-full bg-purple-600 hover:bg-purple-700 py-3 rounded-lg font-bold flex items-center justify-center gap-2">
+                            <i class="fas fa-cog"></i>
+                            <span>Ver Configuración</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Guía 3: Eventos -->
+                <div class="card-3d bg-gray-800 rounded-2xl overflow-hidden shadow-2xl animate-fade-up" style="animation-delay: 0.6s; opacity: 0;">
+                    <div class="relative h-48 bg-gradient-to-br from-blue-600 to-cyan-600 overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-calendar-star text-white text-6xl opacity-20"></i>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black to-transparent">
+                            <span class="bg-blue-600 text-white px-3 py-1 rounded-full text-xs font-bold animate-pulse">NUEVO</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-3">Nuevos Eventos</h3>
+                        <p class="text-gray-400 mb-4">Guía completa de todos los eventos activos, recompensas disponibles y cómo maximizar tus ganancias.</p>
+                        <ul class="space-y-2 mb-6 text-sm text-gray-300">
+                            <li class="flex items-center gap-2">
+                                <i class="fas fa-check-circle text-green-400"></i>
+                                <span>Eventos mensuales</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fas fa-check-circle text-green-400"></i>
+                                <span>Recompensas exclusivas</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fas fa-check-circle text-green-400"></i>
+                                <span>Trucos y atajos</span>
+                            </li>
+                        </ul>
+                        <button class="btn-fire w-full bg-blue-600 hover:bg-blue-700 py-3 rounded-lg font-bold flex items-center justify-center gap-2">
+                            <i class="fas fa-gift"></i>
+                            <span>Explorar Eventos</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Newsletter -->
+    <section id="eventos" class="py-16 bg-gradient-to-r from-[#FF4500] to-orange-600">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center animate-fade-up">
+                <h2 class="text-3xl md:text-4xl font-black mb-4 text-white">
+                    <i class="fas fa-bell mr-2"></i>
+                    ¡No Te Pierdas Ningún Código!
+                </h2>
+                <p class="text-white text-lg mb-8">Recibe notificaciones instantáneas de códigos nuevos y eventos exclusivos</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <input type="email" placeholder="Tu correo electrónico" class="px-6 py-4 rounded-lg text-gray-900 font-semibold flex-1 max-w-md focus:outline-none focus:ring-4 focus:ring-white">
+                    <button class="btn-fire bg-white text-[#FF4500] px-8 py-4 rounded-lg font-bold hover:bg-gray-100 flex items-center justify-center gap-2">
+                        <i class="fas fa-paper-plane"></i>
+                        <span>Suscribirme</span>
+                    </button>
+                </div>
+                <p class="text-white text-sm mt-4 opacity-90">✓ Sin spam • ✓ Códigos exclusivos • ✓ Puedes cancelar cuando quieras</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ESPACIO PUBLICITARIO INFERIOR -->
+    <section class="py-8 bg-gray-900">
+        <div class="container mx-auto px-4">
+            <!-- AD_SPACE_BOTTOM: Coloca aquí tu código de AdSense o Adsterra (728x90 o responsive) -->
+            <div class="ad-space rounded-lg">
+                <div class="text-center">
+                    <i class="fas fa-ad text-[#FF4500] text-4xl mb-2"></i>
+                    <p class="text-gray-500 font-semibold">Espacio Publicitario Inferior</p>
+                    <p class="text-gray-600 text-sm">728x90 o Responsive</p>
+                </div>
+            </div>
+            <!-- FIN AD_SPACE_BOTTOM -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto" class="gradient-dark py-12 border-t-4 border-[#FF4500]">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <!-- Columna 1: Branding -->
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-fire text-[#FF4500] text-3xl"></i>
+                        <h3 class="text-2xl font-bold">Free Fire <span class="text-[#FF4500]">Pro</span></h3>
+                    </div>
+                    <p class="text-gray-400 mb-4">Tu fuente #1 de códigos, guías y recuperación de cuentas para Free Fire.</p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-10 h-10 bg-gray-700 hover:bg-[#FF4500] rounded-full flex items-center justify-center transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-700 hover:bg-[#FF4500] rounded-full flex items-center justify-center transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-700 hover:bg-[#FF4500] rounded-full flex items-center justify-center transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-700 hover:bg-[#FF4500] rounded-full flex items-center justify-center transition-colors">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-700 hover:bg-[#FF4500] rounded-full flex items-center justify-center transition-colors">
+                            <i class="fab fa-discord"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Columna 2: Enlaces rápidos -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4 text-[#FF4500]">Enlaces Rápidos</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#recuperar" class="hover:text-white transition-colors">Recuperar Cuenta</a></li>
+                        <li><a href="#codigos" class="hover:text-white transition-colors">Códigos del Día</a></li>
+                        <li><a href="#guias" class="hover:text-white transition-colors">Guías</a></li>
+                        <li><a href="#eventos" class="hover:text-white transition-colors">Eventos</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 3: Legal -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4 text-[#FF4500]">Legal</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="/aviso-legal.html" class="hover:text-white transition-colors">Aviso Legal</a></li>
+                        <li><a href="/privacidad.html" class="hover:text-white transition-colors">Política de Privacidad</a></li>
+                        <li><a href="/cookies.html" class="hover:text-white transition-colors">Política de Cookies</a></li>
+                        <li><a href="/terminos.html" class="hover:text-white transition-colors">Términos de Uso</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 4: Contacto -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4 text-[#FF4500]">Contacto</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-envelope text-[#FF4500]"></i>
+                            <a href="mailto:info@freefirepro.com" class="hover:text-white transition-colors">info@freefirepro.com</a>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-globe text-[#FF4500]"></i>
+                            <span>www.freefirepro.com</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fab fa-telegram text-[#FF4500]"></i>
+                            <a href="#" class="hover:text-white transition-colors">Canal de Telegram</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="border-t border-gray-700 pt-6 text-center text-gray-400 text-sm">
+                <p class="mb-2">© 2026 Free Fire Pro. Todos los derechos reservados.</p>
+                <p class="text-xs">
+                    <i class="fas fa-info-circle text-[#FF4500]"></i>
+                    Este sitio no está afiliado oficialmente con Garena. Free Fire es una marca registrada de Garena International.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón de scroll to top -->
+    <button id="scrollTop" class="fixed bottom-8 right-8 w-14 h-14 bg-[#FF4500] rounded-full shadow-2xl flex items-center justify-center text-white text-xl hover:bg-orange-600 transition-all transform hover:scale-110 opacity-0 pointer-events-none z-50">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script>
+        // Función para copiar códigos
+        document.querySelectorAll('.btn-fire').forEach(btn => {
+            if (btn.textContent.includes('Copiar')) {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const code = this.closest('tr').querySelector('code').textContent;
+                    navigator.clipboard.writeText(code).then(() => {
+                        const originalText = this.innerHTML;
+                        this.innerHTML = '<i class="fas fa-check"></i> <span>¡Copiado!</span>';
+                        this.classList.add('bg-green-500');
+                        setTimeout(() => {
+                            this.innerHTML = originalText;
+                            this.classList.remove('bg-green-500');
+                        }, 2000);
+                    });
+                });
+            }
+        });
+
+        // Scroll to top button
+        const scrollTopBtn = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+                scrollTopBtn.classList.add('opacity-100');
+            } else {
+                scrollTopBtn.classList.add('opacity-0', 'pointer-events-none');
+                scrollTopBtn.classList.remove('opacity-100');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Smooth scroll para links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Animación de aparición en scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-fade-up').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.md\\:hidden button');
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                console.log('Mobile menu clicked');
+            });
+        }
+    </script>
+
+    <!-- 
+    =====================================================
+    NOTAS PARA CONEXIÓN CON GITHUB Y RENDER VÍA TERMUX
+    =====================================================
+    
+    Para subir este archivo a GitHub desde Termux:
+    
+    1. Instala Git en Termux:
+       pkg install git
+    
+    2. Configura Git:
+       git config --global user.name "TuNombre"
+       git config --global user.email "tuemail@ejemplo.com"
+    
+    3. Crea un repositorio en GitHub.com desde tu navegador
+    
+    4. En Termux, navega a la carpeta de tu proyecto:
+       cd storage/downloads
+       mkdir freefire-website
+       cd freefire-website
+    
+    5. Guarda este archivo HTML como index.html
+    
+    6. Inicializa Git:
+       git init
+       git add index.html
+       git commit -m "Primera versión del sitio Free Fire"
+    
+    7. Conecta con GitHub:
+       git remote add origin https://github.com/TuUsuario/tu-repositorio.git
+       git branch -M main
+       git push -u origin main
+    
+    8. Para deployar en Render.com:
+       - Ve a render.com y crea una cuenta
+       - Selecciona "New Static Site"
+       - Conecta tu repositorio de GitHub
+       - Configura:
+         * Build Command: (déjalo vacío)
+         * Publish Directory: .
+       - Click en "Create Static Site"
+    
+    9. Render automáticamente detectará cambios en GitHub y actualizará tu sitio
+    
+    COMANDOS ÚTILES DE GIT EN TERMUX:
+    - git status (ver estado)
+    - git add . (agregar todos los cambios)
+    - git commit -m "mensaje" (guardar cambios)
+    - git push (subir a GitHub)
+    
+    =====================================================
+    -->
+
+</body>
+</html>
